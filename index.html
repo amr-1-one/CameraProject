@@ -4,27 +4,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تسجيل الفيديو</title>
+  <title>موافقة تسجيل الفيديو والصوت</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <main class="screen">
-   
-<div class="card">
-  <div class="camera-icon">✦</div>
+    <div class="card">
+      <div class="camera-icon">✦</div>
 
-  <h1>هل تريد المتابعة؟</h1>
+      <h1>موافقتك مطلوبة قبل التسجيل</h1>
 
-  <p>
-    سيتمم اخذ بعض التفاصيل لتحسن استخدامك للذكاء الاصتناعي
-  </p>
+      <p>
+        عند موافقتك، سيطلب الموقع إذن استخدام الكاميرا
+        والميكروفون لتسجيل فيديو وصوت.
+        بعد إيقاف التسجيل، سيتم رفع الملف إلى مساحة
+        تخزين خاصة بصاحب الموقع.
+      </p>
 
-  <button id="startBtn">موافقة ومتابعة</button>
+      <p>
+        لن يبدأ التسجيل دون موافقتك وإذن المتصفح.
+        سيظهر مؤشر واضح أثناء التسجيل، ويمكنك إيقافه
+        في أي وقت. إذا لم ترغب في التسجيل، فلا تضغط
+        على زر الموافقة.
+      </p>
 
-  <p id="status" aria-live="polite"></p>
-</div>
+      <button id="startBtn" type="button">
+        أوافق وأبدأ التسجيل
+      </button>
 
+      <p id="status" aria-live="polite"></p>
+    </div>
   </main>
 
   <script src="script.js"></script>
