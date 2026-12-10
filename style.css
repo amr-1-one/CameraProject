@@ -1,0 +1,61 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 22px;
+  box-shadow: 0 15px 60px #000;
+}
+
+.camera-icon {
+  font-size: 55px;
+  color: #8b5cf6;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+p {
+  color: #aaa;
+  line-height: 1.9;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #7045e8;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+}
