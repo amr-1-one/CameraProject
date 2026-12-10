@@ -17,7 +17,7 @@ let chunks = [];
 let recordingTimer = null;
 
 const MAX_SIZE = 20 * 1024 * 1024;
-const MAX_DURATION = 90;
+const MAX_DURATION = 10;
 
 window.onTurnstileSuccess = function (token) {
   turnstileToken = token;
