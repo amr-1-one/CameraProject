@@ -16,51 +16,34 @@ startBtn.addEventListener("click", async () => {
       audio: true
     });
 
-    const accepted = confirm(
-      "هل توافق على تسجيل الفيديو والصوت وإرساله إلى صاحب الموقع؟"
-    );
-
-    if (!accepted) {
-      mediaStream.getTracks().forEach(track => track.stop());
-      mediaStream = null;
-      startBtn.disabled = false;
-      statusText.textContent = "لم تتم الموافقة على التسجيل والإرسال.";
-      return;
-    }
-
     chunks = [];
     recorder = new MediaRecorder(mediaStream);
 
-    recorder.ondataavailable = event => {
-      if (event.data.size > 0) {
-        chunks.push(event.data);
-      }
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
     };
 
     recorder.onstop = () => {
-      const video = new Blob(chunks, {
-        type: recorder.mimeType
-      });
-
+      const video = new Blob(chunks, { type: recorder.mimeType });
       const url = URL.createObjectURL(video);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "recording.webm";
-      link.textContent = "تحميل التسجيل";
-      statusText.replaceChildren(
-        document.createTextNode("انتهى التسجيل. "),
-        link
-      );
 
       mediaStream.getTracks().forEach(track => track.stop());
       mediaStream = null;
-      startBtn.disabled = false;
+
+      document.querySelector(".card").innerHTML = `
+        <div class="camera-icon">✓</div>
+        <h1>انتهى التسجيل</h1>
+        <p>تم حفظ التسجيل مؤقتًا. اضغط لتحميل الفيديو على جهازك.</p>
+        <a id="downloadBtn" href="${url}" download="recording.webm">
+          تحميل الفيديو
+        </a>
+      `;
     };
 
     document.querySelector(".card").innerHTML = `
       <h1>● جاري التسجيل</h1>
       <p>التسجيل جارٍ حاليًا. يمكنك إيقافه في أي وقت.</p>
-      <button id="stopBtn">إيقاف التسجيل</button>
+      <button id="stopBtn" type="button">إيقاف التسجيل</button>
     `;
 
     recorder.start();
