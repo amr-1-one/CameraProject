@@ -59,3 +59,37 @@ button {
 button:disabled {
   opacity: .5;
 }
+
+.card {
+  background: #0c0b14;
+  border: 1px solid #8655ff;
+  box-shadow:
+    0 0 15px #713cff55,
+    0 0 45px #713cff33,
+    0 0 90px #713cff22;
+  border-radius: 25px;
+  padding: 40px 25px;
+}
+
+.camera-icon {
+  font-size: 55px;
+  color: #a77aff;
+  text-shadow: 0 0 25px #914cff;
+}
+
+h1 {
+  color: white;
+  text-shadow: 0 0 15px #8755ff66;
+}
+
+button {
+  background: linear-gradient(135deg, #7045e8, #a34dff);
+  box-shadow: 0 0 25px #884dff88;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #a34dff;
+}
+
