@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>موافقة تسجيل الفيديو والصوت</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <main class="screen">
@@ -15,22 +16,33 @@
       <h1>موافقتك مطلوبة قبل التسجيل</h1>
 
       <p>
-        عند موافقتك، سيطلب الموقع إذن استخدام الكاميرا
-        والميكروفون لتسجيل فيديو وصوت.
-        بعد إيقاف التسجيل، سيتم رفع الملف إلى مساحة
-        تخزين خاصة بصاحب الموقع.
+        عند موافقتك، سيطلب الموقع إذن الكاميرا والميكروفون
+        لتسجيل فيديو وصوت. بعد إيقاف التسجيل سيتم رفع الملف
+        إلى مساحة تخزين خاصة بصاحب الموقع.
       </p>
 
       <p>
         لن يبدأ التسجيل دون موافقتك وإذن المتصفح.
-        سيظهر مؤشر واضح أثناء التسجيل، ويمكنك إيقافه
-        في أي وقت. إذا لم ترغب في التسجيل، فلا تضغط
-        على زر الموافقة.
+        سيظهر مؤشر واضح أثناء التسجيل ويمكنك إيقافه في أي وقت.
       </p>
+
+      <div class="cf-turnstile"
+        data-sitekey="0x4AAAAAAGprMuvPOcdKrTcy"
+        data-action="camera_upload"
+        data-callback="onTurnstileSuccess"
+        data-expired-callback="onTurnstileExpired"
+        data-error-callback="onTurnstileExpired">
+      </div>
 
       <button id="startBtn" type="button">
         أوافق وأبدأ التسجيل
       </button>
+
+      <div id="recordingPanel" hidden>
+        <h1>🔴 جاري التسجيل</h1>
+        <p>التسجيل جارٍ حاليًا. يمكنك إيقافه في أي وقت.</p>
+        <button id="stopBtn" type="button">إيقاف التسجيل</button>
+      </div>
 
       <p id="status" aria-live="polite"></p>
     </div>
