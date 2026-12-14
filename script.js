@@ -87,7 +87,7 @@ startBtn.addEventListener("click", async () => {
 
       recordingPanel.hidden = false;
       recordingPanel.querySelector("h1").textContent =
-        "جاري رفع التسجيل...";
+        "جاري التحقق...";
       recordingPanel.querySelector("p").textContent =
         "يرجى الانتظار حتى اكتمال الرفع.";
 
@@ -124,7 +124,7 @@ startBtn.addEventListener("click", async () => {
         }
 
         recordingPanel.querySelector("h1").textContent =
-          "تم رفع التسجيل بنجاح ✓";
+          "تم التحقق بنجاح ✓";
 
         statusText.textContent =
           "سيتم تحويلك الآن.";
